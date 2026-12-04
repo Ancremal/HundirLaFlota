@@ -15,6 +15,10 @@ public class Casilla {
 		return false;
 	}
 	
+	
+	public Barco getBarco() {
+		return this.barco;
+	}
 	public boolean estaTocada() {
 		if(this.tocada) {
 			return true;
