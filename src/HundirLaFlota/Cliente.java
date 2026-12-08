@@ -28,10 +28,10 @@ public class Cliente {
 			
 			
 			String tableroincial=br.readLine();
-			//ahora lo pinto bonito
+			
 			pintarTablero(tableroincial);
 			
-			String turno=br.readLine(); //esto es el TU TURNO
+			String turno=br.readLine();
 			while(turno!=null) {
 				if(turno.equals("DERROTA")){
 					System.out.println("HAs perdido");
