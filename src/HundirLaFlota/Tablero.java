@@ -39,7 +39,7 @@ public class Tablero {
 		
 		this.colocarBarcos(flotaJ0, tableroJ0);
 		this.colocarBarcos(flotaJ1, tableroJ1);
-		//this.flotaJ0=colocarbarcos();
+		
 		this.barcosVivosJ0=5;
 		this.barcosVivosJ1=5;
 	}
@@ -56,9 +56,9 @@ public class Tablero {
 			boolean colocado = false;
 
 			while (!colocado) {
-				int f = rand.nextInt(tamaniotablero); //fila
-				int c = rand.nextInt(tamaniotablero); //columna
-				boolean horizontal = rand.nextBoolean(); //para que se ponga en horizontal o vertical
+				int f = rand.nextInt(tamaniotablero); 
+				int c = rand.nextInt(tamaniotablero); 
+				boolean horizontal = rand.nextBoolean();
 
 				if (cabeBarco(tablero, f, c, medidas[i], horizontal)) { 
 					for (int k = 0; k < medidas[i]; k++) {
@@ -79,11 +79,11 @@ public class Tablero {
 
 
 	private boolean cabeBarco(Casilla[][] tablero, int f, int c, int medidas, boolean horizontal) {
-		if(horizontal && c+medidas > tamaniotablero ) { //se sale por al derecha
+		if(horizontal && c+medidas > tamaniotablero ) { 
 			return false;
 		}
 		if(!horizontal && f+medidas > tamaniotablero) {
-			return false; //Se sale por abajo
+			return false; 
 		}
 		
 		for (int i=0; i<medidas; i++){
@@ -100,7 +100,6 @@ public class Tablero {
 		}
 		return true;
 		
-		// TODO Auto-generated method stub
 		
 	}
 	
@@ -137,7 +136,7 @@ public class Tablero {
 		}
 		
 		String respuesta=tableroatacar[f][c].tocarCasilla();
-		// REPETIDA AGUA HUNDIDO TOCADO.
+	
 		int barcosVivos;
 		if (respuesta.equals("REPETIDA")) {
 			return "REPETIDA";
@@ -167,8 +166,6 @@ public class Tablero {
 	}
 	
 	public synchronized String getTableroPintado(int idJugador) {
-		//igual le meto que pinte tambien si le han tocado y ha salidon agua
-		//luego el cleinte que coja el String, haga un split con la palabra "split" y ya lo pinto bonito allí
 		Casilla[][] tableroPintar;
 		if(idJugador==0) {
 			tableroPintar=this.tableroJ0;

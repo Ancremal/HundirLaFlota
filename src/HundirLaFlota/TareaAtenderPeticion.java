@@ -47,12 +47,12 @@ public class TareaAtenderPeticion implements Runnable {
 				if (!this.tablero.esTurnoJugador(idJugador) && !this.tablero.esFinPartida()) {
 					pw.println("TURNO RIVAL");
 					while (!this.tablero.esTurnoJugador(idJugador) && !this.tablero.esFinPartida()) {
-						Thread.sleep(3000); //para que no se esté llenado el socket de mensajes, se para 3 segundos en lo que el contricante ataca
+						Thread.sleep(3000); 
 					}
 				}
 				
 				if(this.tablero.esFinPartida()) {
-					break; //si el rival ha ganado ya
+					break; 
 				}
 				
 				
@@ -68,8 +68,8 @@ public class TareaAtenderPeticion implements Runnable {
 				
 				pw.println(this.tablero.getTableroPintado(this.idJugador));
 				pw.println(this.tablero.getTableroRivalPintado(idRival));
-				pw.println(this.tablero.getBarcosVivos(this.idJugador)); //los suyos
-				pw.println(this.tablero.getBarcosVivos(idRival)); //los del rival
+				pw.println(this.tablero.getBarcosVivos(this.idJugador)); 
+				pw.println(this.tablero.getBarcosVivos(idRival)); 
 				
 				
 				
@@ -87,10 +87,8 @@ public class TareaAtenderPeticion implements Runnable {
 			
 			
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		

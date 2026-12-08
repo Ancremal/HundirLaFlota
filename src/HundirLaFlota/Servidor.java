@@ -14,7 +14,7 @@ public class Servidor {
 			while(true) {
 				Socket socket0=serversocket.accept();
 				Socket socket1=serversocket.accept();
-				CountDownLatch latch=new CountDownLatch(2); //asi empiezan a la vez 
+				CountDownLatch latch=new CountDownLatch(2); 
 				Tablero tablero=new Tablero();
 				TareaAtenderPeticion tarea0=new TareaAtenderPeticion(socket0, 0, tablero, latch);
 				TareaAtenderPeticion tarea1=new TareaAtenderPeticion(socket1, 1, tablero, latch);

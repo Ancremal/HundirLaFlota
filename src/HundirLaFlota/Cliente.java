@@ -87,8 +87,6 @@ public class Cliente {
 					
 					String respuesta=br.readLine();
 					
-					//REPETIDA  HUNDIDO FIN DE PARTIDA AGUA TOCADO
-					//si es repetida que vueñva al bucle
 					
 					if(!respuesta.equals("REPETIDA")) {
 						System.out.println(respuesta);
@@ -120,7 +118,6 @@ public class Cliente {
 			}
 			
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
