@@ -43,9 +43,12 @@ public class TareaAtenderPeticion implements Runnable {
 			pw.println(this.tablero.getTableroPintado(idJugador));
 			
 			while(!this.tablero.esFinPartida()) {
-				while(! this.tablero.esTurnoJugador(idJugador) && !this.tablero.esFinPartida()) {
-					Thread.sleep(3000); //para que no se esté llenado el socket de mensajes, se para 3 segundos en lo que el contricante ataca
-					
+				
+				if (!this.tablero.esTurnoJugador(idJugador) && !this.tablero.esFinPartida()) {
+					pw.println("TURNO RIVAL");
+					while (!this.tablero.esTurnoJugador(idJugador) && !this.tablero.esFinPartida()) {
+						Thread.sleep(3000); //para que no se esté llenado el socket de mensajes, se para 3 segundos en lo que el contricante ataca
+					}
 				}
 				
 				if(this.tablero.esFinPartida()) {
@@ -55,7 +58,7 @@ public class TareaAtenderPeticion implements Runnable {
 				
 				String respuesta = "REPETIDA";
 				while (respuesta.equals("REPETIDA")) {
-					pw.println("TU_TURNO");
+					pw.println("TU TURNO");
 					int fila = Integer.parseInt(br.readLine());
 					int col = Integer.parseInt(br.readLine());
 
@@ -64,6 +67,7 @@ public class TareaAtenderPeticion implements Runnable {
 				}
 				
 				pw.println(this.tablero.getTableroPintado(this.idJugador));
+				pw.println(this.tablero.getTableroRivalPintado(idRival));
 				pw.println(this.tablero.getBarcosVivos(this.idJugador)); //los suyos
 				pw.println(this.tablero.getBarcosVivos(idRival)); //los del rival
 				

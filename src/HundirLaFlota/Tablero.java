@@ -176,7 +176,7 @@ public class Tablero {
 		else {
 			tableroPintar=this.tableroJ1;
 		}
-		String respuesta="tablero de jugador: "+idJugador+": ";
+		String respuesta="tablero de jugador: "+idJugador+": "+"split";
 		Casilla casilla;
 		char inicial;
 		for(int f=0; f<tamaniotablero; f++) {
@@ -201,6 +201,35 @@ public class Tablero {
 		return respuesta; 
 	}
 	
+	
+	public synchronized String getTableroRivalPintado(int idJugador) {
+		Casilla[][] tableroPintar;
+		if(idJugador==0) {
+			tableroPintar=this.tableroJ1;
+		}
+		else {
+			tableroPintar=this.tableroJ0;
+		}
+		String respuesta="tablero de jugador: "+idJugador+": "+"split";
+		Casilla casilla;
+		char inicial;
+		for(int f=0; f<tamaniotablero; f++) {
+			respuesta+="FIla "+f+" : ";
+			for(int c=0; c<tamaniotablero; c++) {
+				casilla=tableroPintar[f][c];
+				if(casilla.estaTocada()) {
+					respuesta+=" [X] ";
+				}
+				else {
+					respuesta+= " [ ] ";
+				}
+				
+			}
+			respuesta+= "split";
+		}
+		return respuesta; 
+		
+	}
 	
 	
 	

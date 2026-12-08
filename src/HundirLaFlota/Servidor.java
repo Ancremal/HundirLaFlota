@@ -9,7 +9,7 @@ import java.util.concurrent.Executors;
 
 public class Servidor {
 	public static void main(String[] args) {
-		ExecutorService pool= Executors.newFixedThreadPool(2);
+		ExecutorService pool= Executors.newCachedThreadPool();
 		try(ServerSocket serversocket=new ServerSocket(6666)){
 			while(true) {
 				Socket socket0=serversocket.accept();
@@ -20,7 +20,7 @@ public class Servidor {
 				TareaAtenderPeticion tarea1=new TareaAtenderPeticion(socket1, 1, tablero, latch);
 				
 				pool.execute(tarea0);
-				pool.equals(tarea1);
+				pool.execute(tarea1);
 				
 			}
 		} catch (IOException e) {
